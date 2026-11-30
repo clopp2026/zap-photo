@@ -143,6 +143,11 @@
         .tip a { color:var(--em); text-decoration:underline; }
         @media (max-width:860px) { .idgrid { grid-template-columns:1fr; } }
         @media (max-width:640px) { .hero { padding:24px 0 20px; } .lead { font-size:15.5px; } .card, .toolcard { padding:14px; } .tl { font-size:12.5px; padding:9px 2px; gap:5px; } .tl i { display:none; } .btns { grid-template-columns:1fr 1fr; } .btns .btn:first-child { grid-column:1 / -1; } .ad span:last-child { display:none; } .drop { padding:26px 14px; } .item { grid-template-columns:44px minmax(0,1fr) auto; gap:10px; } .thumb { width:44px; height:44px; } .row2 { grid-template-columns:1fr 1fr; } }
+        [hidden] { display:none !important; }
+        .logo span { white-space:nowrap; }
+        .private { display:block; }
+        .private i { margin-right:6px; }
+        @media (max-width:400px) { .logo { font-size:16px; gap:8px; } .logo-mark { width:32px; height:32px; } .actions { gap:6px; } .icon-btn { width:36px; height:36px; } }
     </style>
 </head>
 <body data-tool="id">
@@ -231,6 +236,6 @@
     </footer>
     <div class="toast" id="toast" role="status"></div>
     <script>window.ZP_L = {"waiting": "대기 중", "processing": "처리 중…", "heicload": "HEIC 변환 모듈을 불러오는 중… (처음 한 번만)", "failed": "이 파일은 열 수 없어요.", "kept": "이미 충분히 작아서 원본을 그대로 뒀어요.", "miss": "목표 용량까지 줄이지 못했어요. 가장 작게 만든 결과예요.", "saved": "저장했어요.", "zipping": "ZIP 파일을 만드는 중…", "total": "{n}장 · {a} → {b} ({p} 절약)", "libfail": "모듈을 불러오지 못했어요. 네트워크를 확인해 주세요.", "save": "저장", "remove": "삭제", "nophoto": "먼저 사진을 선택해 주세요.", "idinfo": "{mm} · {w}×{h}px · 300dpi", "g_top": "정수리", "g_chin": "턱", "toobig": "인화 용지보다 큰 규격이에요.", "limitmiss": "용량 제한까지 줄이지 못했어요. 가장 작게 저장했어요.", "photo_done": "사진 저장 완료 · {s}", "sheet_done": "4×6 인화용 저장 완료 · {s}"};</script>
-    <script src="../app.js?v=1"></script>
+    <script src="../app.js?v=2"></script>
 </body>
 </html>

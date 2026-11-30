@@ -148,6 +148,15 @@
         .private { display:block; }
         .private i { margin-right:6px; }
         @media (max-width:400px) { .logo { font-size:16px; gap:8px; } .logo-mark { width:32px; height:32px; } .actions { gap:6px; } .icon-btn { width:36px; height:36px; } }
+        #results, .stage { scroll-margin-top:80px; }
+        #results { margin-top:16px; padding-top:0; border-top:0; }
+        .toolcard .opts { padding-top:16px; border-top:1px solid var(--border); }
+        .drop.compact { flex-direction:row; justify-content:center; padding:14px 16px; gap:10px; }
+        .drop.compact .drop-ic { width:36px; height:36px; font-size:16px; border-radius:11px; margin:0; }
+        .drop.compact strong { font-size:15px; }
+        .drop.compact .sub, .drop.compact .private { display:none; }
+        .item.new { animation:pop .6s ease; }
+        @keyframes pop { 0% { background:color-mix(in srgb, var(--em) 25%, var(--well)); } 100% { background:var(--well); } }
     </style>
 </head>
 <body data-tool="compress">
@@ -179,12 +188,6 @@
                     <strong>사진을 끌어다 놓거나 눌러서 선택하세요</strong><span class="sub">JPG · PNG · WebP · HEIC · 여러 장 가능</span>
                     <span class="private"><i class="fa-solid fa-lock"></i>사진은 서버로 올라가지 않고 이 브라우저 안에서만 처리돼요.</span>
                 </label>
-            <div class="opts">
-                <label class="f">저장 형식<select id="o-format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option><option value="keep">원본 형식 유지</option></select></label>
-                <div class="range" id="q-wrap"><div class="top"><span>화질</span><output id="o-quality-out">75%</output></div><input type="range" id="o-quality" min="10" max="100" step="1" value="75"></div>
-                <label class="f">최대 크기 (긴 변)<select id="o-edge"><option value="0" selected>원본 크기</option><option value="3840">3,840px</option><option value="2560">2,560px</option><option value="1920">1,920px</option><option value="1600">1,600px</option><option value="1280">1,280px</option><option value="1024">1,024px</option><option value="800">800px</option></select></label>
-                        <label class="f">목표 용량<select id="o-target"><option value="0">제한 없음</option><option value="5120">5MB</option><option value="3072">3MB</option><option value="2048">2MB</option><option value="1024">1MB</option><option value="500">500KB</option><option value="300">300KB</option><option value="200">200KB</option><option value="100">100KB</option></select></label>
-            </div>
             <div id="results" hidden>
                 <div class="res-head"><h3>결과</h3><span class="bar" id="bar"></span></div>
                 <div class="list" id="list"></div>
@@ -193,6 +196,12 @@
                     <label class="btn sub" for="file"><i class="fa-solid fa-plus"></i>사진 추가</label>
                     <button class="btn sub" id="clear"><i class="fa-regular fa-trash-can"></i>모두 지우기</button>
                 </div>
+            </div>
+            <div class="opts">
+                <label class="f">저장 형식<select id="o-format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option><option value="keep">원본 형식 유지</option></select></label>
+                <div class="range" id="q-wrap"><div class="top"><span>화질</span><output id="o-quality-out">75%</output></div><input type="range" id="o-quality" min="10" max="100" step="1" value="75"></div>
+                <label class="f">최대 크기 (긴 변)<select id="o-edge"><option value="0" selected>원본 크기</option><option value="3840">3,840px</option><option value="2560">2,560px</option><option value="1920">1,920px</option><option value="1600">1,600px</option><option value="1280">1,280px</option><option value="1024">1,024px</option><option value="800">800px</option></select></label>
+                        <label class="f">목표 용량<select id="o-target"><option value="0">제한 없음</option><option value="5120">5MB</option><option value="3072">3MB</option><option value="2048">2MB</option><option value="1024">1MB</option><option value="500">500KB</option><option value="300">300KB</option><option value="200">200KB</option><option value="100">100KB</option></select></label>
             </div>
         </section>
 
@@ -228,7 +237,7 @@
         </div>
     </footer>
     <div class="toast" id="toast" role="status"></div>
-    <script>window.ZP_L = {"waiting": "대기 중", "processing": "처리 중…", "heicload": "HEIC 변환 모듈을 불러오는 중… (처음 한 번만)", "failed": "이 파일은 열 수 없어요.", "kept": "이미 충분히 작아서 원본을 그대로 뒀어요.", "miss": "목표 용량까지 줄이지 못했어요. 가장 작게 만든 결과예요.", "saved": "저장했어요.", "zipping": "ZIP 파일을 만드는 중…", "total": "{n}장 · {a} → {b} ({p} 절약)", "libfail": "모듈을 불러오지 못했어요. 네트워크를 확인해 주세요.", "save": "저장", "remove": "삭제", "nophoto": "먼저 사진을 선택해 주세요.", "idinfo": "{mm} · {w}×{h}px · 300dpi", "g_top": "정수리", "g_chin": "턱", "toobig": "인화 용지보다 큰 규격이에요.", "limitmiss": "용량 제한까지 줄이지 못했어요. 가장 작게 저장했어요.", "photo_done": "사진 저장 완료 · {s}", "sheet_done": "4×6 인화용 저장 완료 · {s}"};</script>
-    <script src="app.js?v=2"></script>
+    <script>window.ZP_L = {"waiting": "대기 중", "processing": "처리 중…", "heicload": "HEIC 변환 모듈을 불러오는 중… (처음 한 번만)", "failed": "이 파일은 열 수 없어요.", "kept": "이미 충분히 작아서 원본을 그대로 뒀어요.", "miss": "목표 용량까지 줄이지 못했어요. 가장 작게 만든 결과예요.", "saved": "저장했어요.", "zipping": "ZIP 파일을 만드는 중…", "total": "{n}장 · {a} → {b} ({p} 절약)", "libfail": "모듈을 불러오지 못했어요. 네트워크를 확인해 주세요.", "save": "저장", "remove": "삭제", "added": "{n}장 추가했어요. 바로 아래에서 확인하세요.", "addmore": "사진 더 추가하기", "nophoto": "먼저 사진을 선택해 주세요.", "idinfo": "{mm} · {w}×{h}px · 300dpi", "g_top": "정수리", "g_chin": "턱", "toobig": "인화 용지보다 큰 규격이에요.", "limitmiss": "용량 제한까지 줄이지 못했어요. 가장 작게 저장했어요.", "photo_done": "사진 저장 완료 · {s}", "sheet_done": "4×6 인화용 저장 완료 · {s}"};</script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -92,10 +92,15 @@
                 const row = document.createElement('div'); row.className = 'item'; row.id = 'it' + it.id;
                 row.innerHTML = '<div class="thumb"><i class="fa-regular fa-image"></i></div><div class="info"><div class="nm"></div><div class="st">' + esc(L.waiting) + '</div></div><div class="act"></div>';
                 row.querySelector('.nm').textContent = f.name;
-                list.appendChild(row); it.row = row; items.push(it);
+                row.classList.add('new'); list.appendChild(row); it.row = row; items.push(it);
             });
-            $('results').hidden = false; run();
+            $('results').hidden = false; setCompact(true);
+            toast((L.added || '').replace('{n}', files.length));
+            requestAnimationFrame(() => { const r = $('results').getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight * 0.6) $('results').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+            run();
         }
+        const dropTitle = $('drop').querySelector('strong'), dropText = dropTitle.textContent;
+        function setCompact(on) { $('drop').classList.toggle('compact', on); dropTitle.textContent = on ? (L.addmore || dropText) : dropText; }
         function paint(it) {
             const r = it.row, st = r.querySelector('.st'), act = r.querySelector('.act');
             if (it.status === 'busy') { st.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ' + esc(it.heicMsg ? L.heicload : L.processing); act.innerHTML = ''; return; }
@@ -110,7 +115,7 @@
             act.querySelector('.dl').onclick = () => { download(it.out, it.outName); toast(L.saved); };
             act.querySelector('.x').onclick = () => removeItem(it);
         }
-        function removeItem(it) { const i = items.indexOf(it); if (i >= 0) items.splice(i, 1); if (it.url) URL.revokeObjectURL(it.url); it.row.remove(); summary(); if (!items.length) $('results').hidden = true; }
+        function removeItem(it) { const i = items.indexOf(it); if (i >= 0) items.splice(i, 1); if (it.url) URL.revokeObjectURL(it.url); it.row.remove(); summary(); if (!items.length) { $('results').hidden = true; setCompact(false); } }
         function summary() {
             const done = items.filter(i => i.status === 'done');
             const a = done.reduce((s, i) => s + i.file.size, 0), b = done.reduce((s, i) => s + i.out.size, 0);
@@ -225,7 +230,7 @@
         }
         async function load(files) {
             const f = files[0]; if (!f) return; $('id-msg').textContent = L.processing;
-            try { bmp = await decode(f, () => { $('id-msg').textContent = L.heicload; }); [iw, ih] = dims(bmp); stage.classList.add('has'); $('id-msg').textContent = ''; ['save-photo', 'save-sheet'].forEach(i => $(i).disabled = false); layout(); }
+            try { bmp = await decode(f, () => { $('id-msg').textContent = L.heicload; }); [iw, ih] = dims(bmp); stage.classList.add('has'); $('id-msg').textContent = ''; ['save-photo', 'save-sheet'].forEach(i => $(i).disabled = false); layout(); const r = stage.getBoundingClientRect(); if (r.top < 70 || r.bottom > window.innerHeight) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
             catch (e) { $('id-msg').textContent = L.failed; }
         }
         // pointer pan / pinch

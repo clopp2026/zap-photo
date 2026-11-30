@@ -148,6 +148,15 @@
         .private { display:block; }
         .private i { margin-right:6px; }
         @media (max-width:400px) { .logo { font-size:16px; gap:8px; } .logo-mark { width:32px; height:32px; } .actions { gap:6px; } .icon-btn { width:36px; height:36px; } }
+        #results, .stage { scroll-margin-top:80px; }
+        #results { margin-top:16px; padding-top:0; border-top:0; }
+        .toolcard .opts { padding-top:16px; border-top:1px solid var(--border); }
+        .drop.compact { flex-direction:row; justify-content:center; padding:14px 16px; gap:10px; }
+        .drop.compact .drop-ic { width:36px; height:36px; font-size:16px; border-radius:11px; margin:0; }
+        .drop.compact strong { font-size:15px; }
+        .drop.compact .sub, .drop.compact .private { display:none; }
+        .item.new { animation:pop .6s ease; }
+        @keyframes pop { 0% { background:color-mix(in srgb, var(--em) 25%, var(--well)); } 100% { background:var(--well); } }
     </style>
 </head>
 <body data-tool="compress">
@@ -179,12 +188,6 @@
                     <strong>Drop photos here or click to choose</strong><span class="sub">JPG · PNG · WebP · HEIC · multiple files</span>
                     <span class="private"><i class="fa-solid fa-lock"></i>Photos never leave your device. Everything is processed in this browser.</span>
                 </label>
-            <div class="opts">
-                <label class="f">Format<select id="o-format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option><option value="keep">Keep original format</option></select></label>
-                <div class="range" id="q-wrap"><div class="top"><span>Quality</span><output id="o-quality-out">75%</output></div><input type="range" id="o-quality" min="10" max="100" step="1" value="75"></div>
-                <label class="f">Max size (long edge)<select id="o-edge"><option value="0" selected>Original size</option><option value="3840">3,840px</option><option value="2560">2,560px</option><option value="1920">1,920px</option><option value="1600">1,600px</option><option value="1280">1,280px</option><option value="1024">1,024px</option><option value="800">800px</option></select></label>
-                        <label class="f">Target size<select id="o-target"><option value="0">No limit</option><option value="5120">5MB</option><option value="3072">3MB</option><option value="2048">2MB</option><option value="1024">1MB</option><option value="500">500KB</option><option value="300">300KB</option><option value="200">200KB</option><option value="100">100KB</option></select></label>
-            </div>
             <div id="results" hidden>
                 <div class="res-head"><h3>Results</h3><span class="bar" id="bar"></span></div>
                 <div class="list" id="list"></div>
@@ -193,6 +196,12 @@
                     <label class="btn sub" for="file"><i class="fa-solid fa-plus"></i>Add photos</label>
                     <button class="btn sub" id="clear"><i class="fa-regular fa-trash-can"></i>Clear all</button>
                 </div>
+            </div>
+            <div class="opts">
+                <label class="f">Format<select id="o-format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option><option value="keep">Keep original format</option></select></label>
+                <div class="range" id="q-wrap"><div class="top"><span>Quality</span><output id="o-quality-out">75%</output></div><input type="range" id="o-quality" min="10" max="100" step="1" value="75"></div>
+                <label class="f">Max size (long edge)<select id="o-edge"><option value="0" selected>Original size</option><option value="3840">3,840px</option><option value="2560">2,560px</option><option value="1920">1,920px</option><option value="1600">1,600px</option><option value="1280">1,280px</option><option value="1024">1,024px</option><option value="800">800px</option></select></label>
+                        <label class="f">Target size<select id="o-target"><option value="0">No limit</option><option value="5120">5MB</option><option value="3072">3MB</option><option value="2048">2MB</option><option value="1024">1MB</option><option value="500">500KB</option><option value="300">300KB</option><option value="200">200KB</option><option value="100">100KB</option></select></label>
             </div>
         </section>
 
@@ -228,7 +237,7 @@
         </div>
     </footer>
     <div class="toast" id="toast" role="status"></div>
-    <script>window.ZP_L = {"waiting": "Waiting", "processing": "Processing…", "heicload": "Loading the HEIC module… (first time only)", "failed": "This file can't be opened.", "kept": "Already small enough, so the original was kept.", "miss": "Couldn't reach the target size. This is the smallest result.", "saved": "Saved.", "zipping": "Creating ZIP…", "total": "{n} photos · {a} → {b} ({p} saved)", "libfail": "Couldn't load a module. Check your connection.", "save": "Download", "remove": "Remove", "nophoto": "Choose a photo first.", "idinfo": "{mm} · {w}×{h}px · 300dpi", "g_top": "Crown", "g_chin": "Chin", "toobig": "This size is larger than the print sheet.", "limitmiss": "Couldn't fit the size limit. Saved the smallest version.", "photo_done": "Photo saved · {s}", "sheet_done": "4×6 print sheet saved · {s}"};</script>
-    <script src="../app.js?v=2"></script>
+    <script>window.ZP_L = {"waiting": "Waiting", "processing": "Processing…", "heicload": "Loading the HEIC module… (first time only)", "failed": "This file can't be opened.", "kept": "Already small enough, so the original was kept.", "miss": "Couldn't reach the target size. This is the smallest result.", "saved": "Saved.", "zipping": "Creating ZIP…", "total": "{n} photos · {a} → {b} ({p} saved)", "libfail": "Couldn't load a module. Check your connection.", "save": "Download", "remove": "Remove", "added": "{n} added. See the results right below.", "addmore": "Add more photos", "nophoto": "Choose a photo first.", "idinfo": "{mm} · {w}×{h}px · 300dpi", "g_top": "Crown", "g_chin": "Chin", "toobig": "This size is larger than the print sheet.", "limitmiss": "Couldn't fit the size limit. Saved the smallest version.", "photo_done": "Photo saved · {s}", "sheet_done": "4×6 print sheet saved · {s}"};</script>
+    <script src="../app.js?v=3"></script>
 </body>
 </html>

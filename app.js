@@ -165,7 +165,7 @@
             if (s.value === 'custom') { w = Math.max(10, Math.min(200, +$('c-w').value || 35)); h = Math.max(10, Math.min(200, +$('c-h').value || 45)); }
             return { w, h, px: op.dataset.px ? op.dataset.px.split('x').map(Number) : [Math.round(w / 25.4 * 300), Math.round(h / 25.4 * 300)] }; };
         function layout() {
-            const p = P(); const box = stage.clientWidth || 320; const maxH = Math.min(520, window.innerHeight * 0.62);
+            const p = P(); const box = Math.max(200, (stage.clientWidth || 320) - 30); const maxH = Math.min(520, window.innerHeight * 0.62);
             let dw = box, dh = box * p.h / p.w; if (dh > maxH) { dh = maxH; dw = dh * p.w / p.h; }
             const dpr = Math.min(2, window.devicePixelRatio || 1);
             cv.style.width = dw + 'px'; cv.style.height = dh + 'px'; cv.width = Math.round(dw * dpr); cv.height = Math.round(dh * dpr); cv._dw = dw; cv._dh = dh;

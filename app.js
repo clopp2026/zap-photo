@@ -132,10 +132,10 @@
                     if (my !== gen) return;
                     const [w0, h0] = dims(it.bmp);
                     it.note = res.miss ? L.miss : '';
-                    if (tool === 'compress' && res.blob.size >= it.file.size && type === it.file.type && res.w === w0 && !o.target) { it.out = it.file; it.note = L.kept; }
+                    if (tool === 'compress' && res.blob.size >= it.file.size && res.w === w0) { it.out = it.file; it.note = L.kept; it.w = w0; it.h = dims(it.bmp)[1]; }
                     else it.out = res.blob;
-                    it.w = res.w; it.h = res.h; it.sig = JSON.stringify(o);
-                    it.outName = baseName(it.file.name) + (tool === 'compress' ? '-min' : '') + '.' + (EXT[it.out.type] || EXT[type]);
+                    if (it.out !== it.file) { it.w = res.w; it.h = res.h; } it.sig = JSON.stringify(o);
+                    it.outName = it.out === it.file ? it.file.name : baseName(it.file.name) + (tool === 'compress' ? '-min' : '') + '.' + (EXT[it.out.type] || EXT[type]);
                     it.status = 'done';
                 } catch (e) { it.status = 'err'; }
                 it.heicMsg = false; paint(it); summary();

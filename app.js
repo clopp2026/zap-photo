@@ -96,7 +96,7 @@
             });
             $('results').hidden = false; setCompact(true);
             toast((L.added || '').replace('{n}', files.length));
-            requestAnimationFrame(() => { const r = $('results').getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight * 0.6) $('results').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+            requestAnimationFrame(() => { const t = $('drop'), r = t.getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight * 0.4) window.scrollTo({ top: window.scrollY + r.top - 76, behavior: 'smooth' }); });
             run();
         }
         const dropTitle = $('drop').querySelector('strong'), dropText = dropTitle.textContent;

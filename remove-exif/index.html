@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-adsense-account" content="ca-pub-3011863730405213">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3011863730405213" crossorigin="anonymous"></script>
+    <title>사진 위치정보(EXIF) 확인·삭제 - 메타데이터 제거 | ZAP PHOTO</title>
+    <meta name="description" content="사진에 숨은 촬영 위치(GPS)·기기·촬영 시간 같은 EXIF 정보를 확인하고 무료로 지우세요. 당근마켓·블로그·SNS에 올리기 전에, 화질 손실 없이 브라우저에서 바로 처리해요.">
+    <link rel="canonical" href="https://photo.zappying.com/remove-exif/">
+    <link rel="alternate" hreflang="ko" href="https://photo.zappying.com/remove-exif/">
+    <link rel="alternate" hreflang="en" href="https://photo.zappying.com/en/remove-exif/">
+    <link rel="alternate" hreflang="x-default" href="https://photo.zappying.com/en/remove-exif/">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <meta name="theme-color" content="#090d16">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ZAPPYING">
+    <meta property="og:title" content="사진 위치정보(EXIF) 확인·삭제 - 메타데이터 제거 | ZAP PHOTO">
+    <meta property="og:description" content="사진에 숨은 촬영 위치(GPS)·기기·촬영 시간 같은 EXIF 정보를 확인하고 무료로 지우세요. 당근마켓·블로그·SNS에 올리기 전에, 화질 손실 없이 브라우저에서 바로 처리해요.">
+    <meta property="og:url" content="https://photo.zappying.com/remove-exif/">
+    <meta property="og:image" content="https://photo.zappying.com/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ZAP PHOTO - EXIF 삭제", "url": "https://photo.zappying.com/remove-exif/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "inLanguage": "ko", "description": "사진에 숨은 촬영 위치(GPS)·기기·촬영 시간 같은 EXIF 정보를 확인하고 무료로 지우세요. 당근마켓·블로그·SNS에 올리기 전에, 화질 손실 없이 브라우저에서 바로 처리해요.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "ZAPPYING", "url": "https://zappying.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 정보가 지워지나요?", "acceptedAnswer": {"@type": "Answer", "text": "촬영 위치(GPS), 기기 제조사·모델, 촬영 일시, 렌즈·소프트웨어, 일련번호, 작성자·저작권, XMP·IPTC 같은 메타데이터를 모두 지워요. 색이 바뀌지 않도록 색 프로필(ICC)과 사진 방향 정보만 남겨요."}}, {"@type": "Question", "name": "화질이 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "JPG·PNG·WebP는 이미지 데이터를 다시 압축하지 않고 정보 부분만 잘라 내서 화질과 픽셀이 원본과 똑같아요. HEIC 사진은 JPG(화질 92%)로 바꾸면서 정보를 지워요."}}, {"@type": "Question", "name": "카톡이나 당근마켓으로 보내면 자동으로 지워지지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "앱마다 달라요. 전송할 때 정보를 지우는 앱도 있지만, 원본 파일 전송·이메일·블로그·클라우드 공유에서는 그대로 남는 경우가 많아요. 확실하게 하려면 올리기 전에 직접 지우는 게 안전해요."}}, {"@type": "Question", "name": "사진이 서버로 업로드되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 정보 확인과 삭제는 모두 이용자의 브라우저 안에서 이뤄지고, 사진은 어디에도 전송되거나 저장되지 않아요."}}, {"@type": "Question", "name": "지운 뒤 사진이 옆으로 돌아가 보이지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "사진 방향(Orientation) 정보는 남겨 두기 때문에 원래 방향 그대로 보여요."}}]}]}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>try { if (localStorage.getItem('zapip-theme') === 'light') { document.documentElement.classList.remove('dark'); document.documentElement.classList.add('light'); } } catch (e) {}</script>
+    <style>
+        :root { --bg:#090d16; --card:#0f172a; --well:#090d16; --border:#1e293b; --text:#cbd5e1; --head:#ffffff; --muted:#94a3b8; --dim:#64748b; --em:#34d399; --em-strong:#10b981; --cy:#22d3ee; --glow1:rgba(16,185,129,.12); --glow2:rgba(6,182,212,.10); --warn:#fbbf24; color-scheme:dark; }
+        html.light { --bg:#f1f5f9; --card:#ffffff; --well:#f8fafc; --border:#e2e8f0; --text:#334155; --head:#0f172a; --muted:#475569; --dim:#64748b; --em:#059669; --em-strong:#10b981; --cy:#0891b2; --glow1:rgba(16,185,129,.10); --glow2:rgba(6,182,212,.08); --warn:#b45309; color-scheme:light; }
+        * { box-sizing:border-box; }
+        body { margin:0; color:var(--text); font-family:Inter,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word; min-height:100vh; display:flex; flex-direction:column;
+               background:radial-gradient(ellipse 45% 40% at 85% 0%, var(--glow1), transparent 70%) no-repeat, radial-gradient(ellipse 40% 35% at 0% 25%, var(--glow2), transparent 70%) no-repeat, var(--bg); }
+        a { color:inherit; text-decoration:none; }
+        .wrap { width:100%; max-width:1080px; margin:0 auto; padding:0 20px; }
+        header { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--border); background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(10px); }
+        header .wrap { height:64px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:var(--head); letter-spacing:-.02em; }
+        .logo b { color:var(--em); font-weight:800; }
+        .logo-mark { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,#10b981,#06b6d4); color:#090d16; }
+        .actions { display:flex; align-items:center; gap:8px; }
+        .lang { display:flex; border:1px solid var(--border); background:var(--card); border-radius:999px; padding:2px; font:600 12px 'JetBrains Mono',monospace; }
+        .lang span, .lang a { padding:4px 10px; border-radius:999px; color:var(--dim); }
+        .lang .on { background:var(--em-strong); color:#020617; }
+        .icon-btn { width:40px; height:40px; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer; display:grid; place-items:center; font-size:15px; }
+        .icon-btn:hover { color:var(--head); }
+        main { flex:1; }
+        .ad { margin:20px 0; border:1px dashed var(--border); border-radius:16px; padding:12px; display:flex; justify-content:space-between; align-items:center; font:500 11px 'JetBrains Mono',monospace; color:var(--dim); background:color-mix(in srgb, var(--card) 40%, transparent); }
+        .ad span:first-child { background:var(--border); color:var(--muted); padding:2px 8px; border-radius:6px; font-size:10px; }
+        .hero { text-align:center; padding:36px 0 28px; }
+        .badge { display:inline-block; font:600 12px 'JetBrains Mono',monospace; color:var(--em); border:1px solid color-mix(in srgb, var(--em) 30%, transparent); background:color-mix(in srgb, var(--em) 8%, transparent); padding:6px 12px; border-radius:999px; }
+        h1 { margin:18px 0 14px; font-size:clamp(32px,5.5vw,54px); line-height:1.12; letter-spacing:-.03em; color:var(--head); font-weight:800; }
+        h1 span { background:linear-gradient(90deg,var(--em),var(--cy)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .lead { max-width:620px; margin:0 auto; font-size:17px; line-height:1.75; color:var(--muted); text-wrap:balance; }
+        .nw { white-space:nowrap; }
+        .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:22px; }
+        label.f { display:grid; gap:6px; font-size:13px; font-weight:600; color:var(--muted); }
+        input[type=text], input[type=url], input[type=tel], input[type=email], input[type=password], textarea, select {
+            width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--head); font:14px 'JetBrains Mono',monospace; outline:none; }
+        textarea { min-height:110px; resize:vertical; font-family:Inter,'Apple SD Gothic Neo',sans-serif; }
+        input:focus, textarea:focus, select:focus { border-color:var(--em-strong); }
+        .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+        .check { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+        .range { display:grid; gap:6px; }
+        .range .top { display:flex; justify-content:space-between; font-size:13px; font-weight:600; color:var(--muted); }
+        .range output { font-family:'JetBrains Mono',monospace; color:var(--head); }
+        input[type=range] { width:100%; accent-color:var(--em-strong); }
+        .meta { font:12px 'JetBrains Mono',monospace; color:var(--dim); text-align:center; min-height:16px; }
+        .btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .btn { border:0; cursor:pointer; padding:12px 10px; border-radius:12px; font:700 14px Inter,'Apple SD Gothic Neo',sans-serif; display:flex; align-items:center; justify-content:center; gap:8px; background:var(--em-strong); color:#020617; }
+        .btn.sub { background:var(--well); color:var(--head); border:1px solid var(--border); }
+        .btn.wide { grid-column:1 / -1; }
+        .btn:disabled { opacity:.45; cursor:not-allowed; }
+        .sec-k { font:600 12px 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--em); }
+        .sec-h { margin:4px 0 16px; font-size:clamp(22px,3vw,26px); color:var(--head); letter-spacing:-.01em; }
+        .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+        .tip i { color:var(--em); font-size:20px; }
+        .tip h4 { margin:12px 0 6px; color:var(--head); font-size:16px; }
+        .tip p { margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+        details { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px 18px; }
+        details + details { margin-top:10px; }
+        summary { cursor:pointer; list-style:none; font-weight:700; color:var(--head); display:flex; justify-content:space-between; gap:12px; }
+        summary::-webkit-details-marker { display:none; }
+        summary i { color:var(--dim); transition:transform .2s; margin-top:4px; }
+        details[open] summary i { transform:rotate(180deg); }
+        details p { margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.75; }
+        section.block { margin-top:48px; }
+        footer { margin-top:56px; border-top:1px solid var(--border); padding:26px 0; font-size:13px; color:var(--dim); }
+        footer .wrap { display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:space-between; }
+        footer nav { display:flex; flex-wrap:wrap; gap:8px 16px; min-width:0; } footer a:hover { color:var(--head); }
+        .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; background:var(--card); color:var(--head); border:1px solid var(--em-strong); padding:10px 16px; border-radius:12px; font-size:14px; transition:.25s; pointer-events:none; z-index:50; max-width:90vw; text-align:center; }
+        .toast.show { opacity:1; transform:translate(-50%,0); }
+        .toolcard { padding:20px; }
+        .tools { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:5px; border-radius:14px; background:var(--well); border:1px solid var(--border); margin-bottom:18px; }
+        .tl { color:var(--muted); padding:10px 6px; border-radius:10px; font-weight:600; font-size:14px; display:flex; align-items:center; justify-content:center; gap:7px; white-space:nowrap; }
+        .tl:hover { color:var(--head); }
+        .tl.on { background:var(--em-strong); color:#020617; }
+        .drop { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:34px 18px; border:2px dashed color-mix(in srgb, var(--em) 40%, var(--border)); border-radius:18px; background:color-mix(in srgb, var(--em) 4%, var(--well)); cursor:pointer; transition:.2s; }
+        .drop:hover, .drop.over { border-color:var(--em-strong); background:color-mix(in srgb, var(--em) 10%, var(--well)); }
+        .drop strong { color:var(--head); font-size:17px; }
+        .drop-ic { width:56px; height:56px; border-radius:16px; display:grid; place-items:center; font-size:24px; color:#020617; background:linear-gradient(135deg,#10b981,#06b6d4); margin-bottom:4px; }
+        .sub { font:500 12.5px 'JetBrains Mono',monospace; color:var(--dim); }
+        .private { margin-top:6px; font-size:12.5px; color:var(--em); display:flex; align-items:center; gap:6px; }
+        .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:18px; align-items:end; }
+        .opts .off { opacity:.4; pointer-events:none; }
+        input[type=number] { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--well); color:var(--head); font:14px 'JetBrains Mono',monospace; outline:none; }
+        #results { margin-top:22px; padding-top:18px; border-top:1px solid var(--border); }
+        .res-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+        .res-head h3 { margin:0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; font-family:'JetBrains Mono',monospace; color:var(--em); }
+        .bar { font:600 13px 'JetBrains Mono',monospace; color:var(--head); }
+        .list { display:grid; gap:8px; max-height:460px; overflow:auto; margin-bottom:14px; }
+        .item { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px; border:1px solid var(--border); border-radius:14px; background:var(--well); }
+        .thumb { width:52px; height:52px; border-radius:10px; overflow:hidden; background:var(--card); display:grid; place-items:center; color:var(--dim); }
+        .thumb img { width:100%; height:100%; object-fit:cover; }
+        .nm { color:var(--head); font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .st { font:12.5px 'JetBrains Mono',monospace; color:var(--muted); margin-top:3px; }
+        .st b { color:var(--head); } .st .good { color:var(--em); } .st .up, .st .bad { color:var(--warn); } .st .dim { color:var(--dim); }
+        .note { font-family:Inter,'Apple SD Gothic Neo',sans-serif; color:var(--dim); margin-top:2px; }
+        .act { display:flex; gap:6px; }
+        .mini { width:36px; height:36px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer; }
+        .mini.dl { background:var(--em-strong); color:#020617; border-color:transparent; }
+        .mini:hover { filter:brightness(1.1); color:var(--head); }
+        .btns { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+        .idopts .btns { grid-template-columns:1fr 1fr; }
+        label.btn { cursor:pointer; }
+        .idgrid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:22px; align-items:start; }
+        .idopts { margin-top:0; grid-template-columns:1fr; align-items:stretch; }
+        .stage { position:relative; display:flex; justify-content:center; align-items:center; min-height:300px; border-radius:16px; border:1px solid var(--border); background:repeating-conic-gradient(color-mix(in srgb, var(--border) 60%, transparent) 0% 25%, transparent 0% 50%) 50% / 18px 18px; padding:14px; }
+        .stage canvas { display:none; border-radius:4px; box-shadow:0 8px 30px rgba(0,0,0,.35); touch-action:none; cursor:grab; }
+        .stage canvas:active { cursor:grabbing; }
+        .stage.has canvas { display:block; }
+        .stage.has .stage-empty { display:none; }
+        .stage-empty { display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:30px 16px; cursor:pointer; color:var(--muted); width:100%; }
+        .stage-empty i { font-size:44px; color:var(--em); opacity:.75; }
+        .stage-empty strong { color:var(--head); }
+        .hint { font-size:13px; color:var(--dim); display:flex; gap:8px; align-items:center; margin:10px 2px 0; }
+        .id-msg { font-size:13px; color:var(--warn); min-height:18px; margin-top:6px; }
+        .meta { font:12.5px 'JetBrains Mono',monospace; color:var(--muted); text-align:center; min-height:16px; }
+        .tip a { color:var(--em); text-decoration:underline; }
+        @media (max-width:860px) { .idgrid { grid-template-columns:1fr; } }
+        @media (max-width:640px) { .hero { padding:24px 0 20px; } .lead { font-size:15.5px; } .card, .toolcard { padding:14px; } .tl { font-size:12.5px; padding:9px 2px; gap:5px; } .tl i { display:none; } .btns { grid-template-columns:1fr 1fr; } .btns .btn:first-child { grid-column:1 / -1; } .ad span:last-child { display:none; } .drop { padding:26px 14px; } .item { grid-template-columns:44px minmax(0,1fr) auto; gap:10px; } .thumb { width:44px; height:44px; } .row2 { grid-template-columns:1fr 1fr; } }
+        [hidden] { display:none !important; }
+        .logo span { white-space:nowrap; }
+        .private { display:block; }
+        .private i { margin-right:6px; }
+        @media (max-width:400px) { .logo { font-size:16px; gap:8px; } .logo-mark { width:32px; height:32px; } .actions { gap:6px; } .icon-btn { width:36px; height:36px; } }
+        #results, .stage { scroll-margin-top:80px; }
+        #results { margin-top:16px; padding-top:0; border-top:0; }
+        .toolcard .opts { padding-top:16px; border-top:1px solid var(--border); }
+        .drop.compact { flex-direction:row; justify-content:center; padding:14px 16px; gap:10px; }
+        .drop.compact .drop-ic { width:36px; height:36px; font-size:16px; border-radius:11px; margin:0; }
+        .drop.compact strong { font-size:15px; }
+        .drop.compact .sub, .drop.compact .private { display:none; }
+        .item.new { animation:pop .6s ease; }
+        @keyframes pop { 0% { background:color-mix(in srgb, var(--em) 25%, var(--well)); } 100% { background:var(--well); } }
+        .logo-tag { display:none; margin-left:2px; padding:3px 10px; border-radius:999px; font:500 11.5px 'JetBrains Mono',monospace; letter-spacing:0; color:var(--em); background:color-mix(in srgb, var(--em) 10%, transparent); border:1px solid color-mix(in srgb, var(--em) 25%, transparent); }
+        @media (min-width:760px) { .logo-tag { display:inline-block; } }
+        .tools.t4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        @media (max-width:640px) { .tools.t4 .tl { font-size:12px; padding:9px 1px; } }
+        .exlist { max-height:640px; }
+        .ex-item { align-items:start; }
+        .ex-main { min-width:0; }
+        .ex-info { display:grid; gap:5px; margin-top:8px; }
+        .ex-row { display:flex; gap:8px; align-items:baseline; font-size:13px; color:var(--muted); line-height:1.5; }
+        .ex-row i { width:14px; text-align:center; flex:0 0 auto; color:var(--dim); }
+        .ex-row span { min-width:0; overflow-wrap:anywhere; } .ex-row b { color:var(--head); font-weight:600; margin-right:4px; }
+        .ex-row.bad, .ex-row.bad b, .ex-row.bad i { color:var(--warn); } .ex-row.good, .ex-row.good i { color:var(--em); }
+        .ex-row a { color:var(--em); text-decoration:underline; margin-left:4px; white-space:nowrap; }
+        .ex-st { font-size:12.5px; margin-top:2px; } .ex-st .good { color:var(--em); font-weight:600; }
+        .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
+    </style>
+</head>
+<body data-tool="exif">
+    <header>
+        <div class="wrap">
+            <a class="logo" href="../"><span class="logo-mark"><i class="fa-solid fa-image"></i></span><span>ZAP <b>PHOTO</b></span><span class="logo-tag">사진 압축 / HEIC 변환 / 증명사진 / EXIF 삭제</span></a>
+            <div class="actions">
+                <div class="lang"><span class="on">KO</span><a href="../en/remove-exif/" hreflang="en">EN</a></div>
+                <a class="icon-btn" href="https://zappying.com/" title="ZAPPYING 홈" aria-label="ZAPPYING 홈"><i class="fa-solid fa-house"></i></a>
+                <button class="icon-btn" onclick="toggleTheme()" title="라이트 / 다크 모드 전환" aria-label="라이트 / 다크 모드 전환"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="ad"><span>AD SLOT</span><span>Google AdSense Ready</span></div>
+
+        <section class="hero">
+            <span class="badge">무료 EXIF 확인·삭제</span>
+            <h1>사진 속 위치정보, <span>번쩍 지우기.</span></h1>
+            <p class="lead"><span class="nw">사진에 숨은 촬영 위치와</span> <span class="nw">기기 정보를 확인하고 깨끗하게 지워요.</span> <span class="nw">화질은 그대로예요.</span></p>
+        </section>
+
+        <section class="card toolcard" aria-label="ZAP PHOTO">
+            <nav class="tools t4"><a class="tl" href="../"><i class="fa-solid fa-compress"></i>용량 줄이기</a><a class="tl" href="../heic-to-jpg/"><i class="fa-solid fa-arrow-right-arrow-left"></i>HEIC → JPG</a><a class="tl" href="../id-photo/"><i class="fa-solid fa-id-badge"></i>증명사진</a><a class="tl on" href="../remove-exif/"><i class="fa-solid fa-location-dot"></i>EXIF 삭제</a></nav>
+            <label class="drop" id="drop" for="file">
+                    <input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
+                    <span class="drop-ic"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+                    <strong>사진을 끌어다 놓거나 눌러서 선택하세요</strong><span class="sub">JPG · PNG · WebP · HEIC · 여러 장 가능</span>
+                    <span class="private"><i class="fa-solid fa-lock"></i>사진은 서버로 올라가지 않고 이 브라우저 안에서만 처리돼요.</span>
+                </label>
+            <div id="results" hidden>
+                <div class="res-head"><h3>결과</h3><span class="bar" id="bar"></span></div>
+                <div class="list exlist" id="list"></div>
+                <div class="btns">
+                    <button class="btn" id="dl-all" disabled><i class="fa-solid fa-shield-halved"></i>정보 지우고 저장</button>
+                    <label class="btn sub" for="file"><i class="fa-solid fa-plus"></i>사진 추가</label>
+                    <button class="btn sub" id="clear"><i class="fa-regular fa-trash-can"></i>모두 지우기</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad"><span>IN-CONTENT AD</span><span>Responsive Unit</span></div>
+
+        <section class="block">
+            <div class="sec-k">Privacy Guide</div>
+            <h2 class="sec-h">사진 한 장에 이런 정보가 숨어 있어요</h2>
+            <div class="grid3">
+                <div class="card tip"><i class="fa-solid fa-location-dot"></i><h4>사진에 집 위치가 담겨요</h4><p>스마트폰 위치 서비스가 켜져 있으면 사진마다 촬영 위치(GPS)가 몇 미터 오차로 저장돼요. 집에서 찍은 중고거래 사진만으로 사는 곳이 드러날 수 있어요.</p></div>
+                <div class="card tip"><i class="fa-solid fa-wand-magic-sparkles"></i><h4>화질 손실 없이 지워요</h4><p>JPG·PNG·WebP는 사진 데이터는 그대로 두고 정보 부분만 잘라 내서 화질이 전혀 변하지 않아요. HEIC는 JPG로 바꾸면서 지워요.</p></div>
+                <div class="card tip"><i class="fa-solid fa-gear"></i><h4>앞으로 찍을 사진은 설정에서</h4><p>아이폰은 설정 → 개인정보 보호 및 보안 → 위치 서비스 → 카메라에서 "안 함", 갤럭시는 카메라 설정에서 "위치 태그"를 끄면 위치가 저장되지 않아요.</p></div>
+            </div>
+        </section>
+
+        <section class="block">
+            <div class="sec-k">FAQ</div>
+            <h2 class="sec-h">자주 묻는 질문</h2>
+            <details><summary><span>어떤 정보가 지워지나요?</span><i class="fa-solid fa-chevron-down"></i></summary><p>촬영 위치(GPS), 기기 제조사·모델, 촬영 일시, 렌즈·소프트웨어, 일련번호, 작성자·저작권, XMP·IPTC 같은 메타데이터를 모두 지워요. 색이 바뀌지 않도록 색 프로필(ICC)과 사진 방향 정보만 남겨요.</p></details>
+            <details><summary><span>화질이 떨어지나요?</span><i class="fa-solid fa-chevron-down"></i></summary><p>JPG·PNG·WebP는 이미지 데이터를 다시 압축하지 않고 정보 부분만 잘라 내서 화질과 픽셀이 원본과 똑같아요. HEIC 사진은 JPG(화질 92%)로 바꾸면서 정보를 지워요.</p></details>
+            <details><summary><span>카톡이나 당근마켓으로 보내면 자동으로 지워지지 않나요?</span><i class="fa-solid fa-chevron-down"></i></summary><p>앱마다 달라요. 전송할 때 정보를 지우는 앱도 있지만, 원본 파일 전송·이메일·블로그·클라우드 공유에서는 그대로 남는 경우가 많아요. 확실하게 하려면 올리기 전에 직접 지우는 게 안전해요.</p></details>
+            <details><summary><span>사진이 서버로 업로드되나요?</span><i class="fa-solid fa-chevron-down"></i></summary><p>아니요. 정보 확인과 삭제는 모두 이용자의 브라우저 안에서 이뤄지고, 사진은 어디에도 전송되거나 저장되지 않아요.</p></details>
+            <details><summary><span>지운 뒤 사진이 옆으로 돌아가 보이지 않나요?</span><i class="fa-solid fa-chevron-down"></i></summary><p>사진 방향(Orientation) 정보는 남겨 두기 때문에 원래 방향 그대로 보여요.</p></details>
+        </section>
+
+        <div class="ad"><span>BOTTOM AD</span><span>Responsive Unit</span></div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© 2026 ZAPPYING</span>
+            <nav><a href="https://zappying.com/">ZAPPYING</a><a href="https://ip.zappying.com/">ZAP IP</a><a href="https://qr.zappying.com/">ZAP QR</a><a href="https://zappying.com/privacy-ko.html">개인정보처리방침</a></nav>
+        </div>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script>window.ZP_L = {"waiting": "대기 중", "processing": "처리 중…", "heicload": "HEIC 변환 모듈을 불러오는 중… (처음 한 번만)", "failed": "이 파일은 열 수 없어요.", "kept": "이미 충분히 작아서 원본을 그대로 뒀어요.", "miss": "목표 용량까지 줄이지 못했어요. 가장 작게 만든 결과예요.", "saved": "저장했어요.", "zipping": "ZIP 파일을 만드는 중…", "total": "{n}장 · {a} → {b} ({p} 절약)", "libfail": "모듈을 불러오지 못했어요. 네트워크를 확인해 주세요.", "save": "저장", "remove": "삭제", "added": "{n}장 추가했어요. 바로 아래에서 확인하세요.", "addmore": "사진 더 추가하기", "nophoto": "먼저 사진을 선택해 주세요.", "idinfo": "{mm} · {w}×{h}px · 300dpi", "g_top": "정수리", "g_chin": "턱", "toobig": "인화 용지보다 큰 규격이에요.", "limitmiss": "용량 제한까지 줄이지 못했어요. 가장 작게 저장했어요.", "photo_done": "사진 저장 완료 · {s}", "sheet_done": "4×6 인화용 저장 완료 · {s}"};</script>
+    <script src="../app.js?v=3"></script>
+    <script>window.ZP_E = {"drop": "사진을 끌어다 놓거나 눌러서 선택하세요", "addmore": "사진 더 추가하기", "reading": "숨은 정보를 읽는 중…", "failed": "이 파일은 읽을 수 없어요.", "gps": "촬영 위치", "map": "지도에서 보기", "device": "기기", "date": "촬영 일시", "lens": "렌즈", "software": "소프트웨어", "serial": "일련번호", "author": "작성자", "owner": "소유자", "none": "숨은 정보가 없어요", "minor": "위치·기기 같은 민감한 정보는 없어요", "cleaning": "정보를 지우는 중…", "heicload": "HEIC 변환 모듈을 불러오는 중… (처음 한 번만)", "cleaned": "정보 삭제 완료 · {s}", "converted": "JPG로 변환", "save": "정보 지우고 저장", "remove": "목록에서 빼기", "saved": "저장했어요.", "zipping": "ZIP 파일을 만드는 중…", "total": "{n}장", "gpscount": "위치정보 포함 {n}장", "allclean": "위치정보 없음", "libfail": "모듈을 불러오지 못했어요. 네트워크를 확인해 주세요."};</script>
+    <script src="../exif.js?v=1"></script>
+</body>
+</html>

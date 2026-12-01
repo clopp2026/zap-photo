@@ -20,7 +20,7 @@
     function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
     function toBlob(cv, type, q) { return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('encode')), type, q)); }
 
-    async function decode(file, onHeic) {
+    async function decode(file, onHeic, onConverted) {
         if (!isHeic(file)) {
             try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { }
             try { return await createImageBitmap(file); } catch (e) { }
@@ -28,12 +28,16 @@
             try { return await createImageBitmap(file); } catch (e) { } // Safari can read HEIC natively
             if (onHeic) onHeic();
             await loadScript(HEIC_LIB);
-            let out = await window.heic2any({ blob: file, toType: 'image/png' });
+            let out = await window.heic2any({ blob: file, toType: 'image/jpeg', quality: 0.95 });
             if (Array.isArray(out)) out = out[0];
+            if (onConverted) onConverted(out);
             return await createImageBitmap(out);
         }
-        return await new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = () => rej(new Error('decode')); img.src = URL.createObjectURL(file); });
+        return await new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = () => { URL.revokeObjectURL(img.src); rej(new Error('decode')); }; img.src = URL.createObjectURL(file); });
     }
+    function free(bmp) { if (!bmp) return; try { if (bmp.close) bmp.close(); else if (bmp.src) URL.revokeObjectURL(bmp.src); } catch (e) { } }
+    function drop(cv) { if (cv) { cv.width = 0; cv.height = 0; } }
+    async function thumb(bmp) { const cv = draw(bmp, 160, '#ffffff'); const b = await toBlob(cv, 'image/jpeg', 0.75); drop(cv); return URL.createObjectURL(b); }
     function dims(bmp) { return [bmp.naturalWidth || bmp.width, bmp.naturalHeight || bmp.height]; }
     function draw(bmp, maxEdge, fill) {
         let [w, h] = dims(bmp); const s = maxEdge && Math.max(w, h) > maxEdge ? maxEdge / Math.max(w, h) : 1;
@@ -51,15 +55,16 @@
     async function encode(bmp, o) {
         const fill = o.type === 'image/png' ? null : '#ffffff';
         let cv = draw(bmp, o.maxEdge, fill);
+        const fin = (blob, miss) => { const r = { blob, w: cv.width, h: cv.height, miss }; drop(cv); return r; };
         let blob = await toBlob(cv, o.type, o.q);
-        if (!o.target || blob.size <= o.target) return { blob, w: cv.width, h: cv.height };
+        if (!o.target || blob.size <= o.target) return fin(blob);
         for (let round = 0; round < 10; round++) {
-            if (o.type !== 'image/png') { const b = await fitQuality(cv, o.type, o.q, o.target); if (b) return { blob: b, w: cv.width, h: cv.height }; }
+            if (o.type !== 'image/png') { const b = await fitQuality(cv, o.type, o.q, o.target); if (b) return fin(b); }
             const edge = Math.round(Math.max(cv.width, cv.height) * 0.82); if (edge < 48) break;
-            cv = draw(bmp, edge, fill); blob = await toBlob(cv, o.type, o.type === 'image/png' ? undefined : o.q);
-            if (blob.size <= o.target) return { blob, w: cv.width, h: cv.height };
+            drop(cv); cv = draw(bmp, edge, fill); blob = await toBlob(cv, o.type, o.type === 'image/png' ? undefined : o.q);
+            if (blob.size <= o.target) return fin(blob);
         }
-        return { blob: await toBlob(cv, o.type, 0.2), w: cv.width, h: cv.height, miss: true };
+        return fin(await toBlob(cv, o.type, 0.2), true);
     }
     const EXT = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' };
 
@@ -95,7 +100,7 @@
                 row.classList.add('new'); list.appendChild(row); it.row = row; items.push(it);
             });
             $('results').hidden = false; setCompact(true);
-            toast((L.added || '').replace('{n}', files.length));
+            toast(items.length > 50 ? (document.documentElement.lang === 'ko' ? '사진이 많아요. 휴대폰에서는 50장 이하로 나눠 올리면 더 안정적이에요.' : 'That is a lot of photos. On phones, batches of 50 or fewer are more stable.') : (L.added || '').replace('{n}', files.length));
             requestAnimationFrame(() => { const t = $('drop'), r = t.getBoundingClientRect(); if (r.top < 70 || r.top > window.innerHeight * 0.4) window.scrollTo({ top: window.scrollY + r.top - 76, behavior: 'smooth' }); });
             run();
         }
@@ -109,13 +114,12 @@
             const pct = Math.round((1 - it.out.size / it.file.size) * 100);
             const tag = pct > 0 ? '<b class="good">-' + pct + '%</b>' : (pct < 0 ? '<b class="up">+' + (-pct) + '%</b>' : '');
             st.innerHTML = fmt(it.file.size) + ' → <b>' + fmt(it.out.size) + '</b> ' + tag + ' <span class="dim">· ' + it.w + '×' + it.h + '</span>' + (it.note ? '<div class="note">' + esc(it.note) + '</div>' : '');
-            const th = r.querySelector('.thumb'); if (it.url) URL.revokeObjectURL(it.url); it.url = URL.createObjectURL(it.out);
-            th.innerHTML = '<img alt="" src="' + it.url + '">';
+            const th = r.querySelector('.thumb'); if (it.thumb && !th.querySelector('img')) th.innerHTML = '<img alt="" src="' + it.thumb + '">';
             act.innerHTML = '<button class="mini dl" title="' + esc(L.save) + '"><i class="fa-solid fa-download"></i></button><button class="mini x" title="' + esc(L.remove) + '"><i class="fa-solid fa-xmark"></i></button>';
             act.querySelector('.dl').onclick = () => { download(it.out, it.outName); toast(L.saved); };
             act.querySelector('.x').onclick = () => removeItem(it);
         }
-        function removeItem(it) { const i = items.indexOf(it); if (i >= 0) items.splice(i, 1); if (it.url) URL.revokeObjectURL(it.url); it.row.remove(); summary(); if (!items.length) { $('results').hidden = true; setCompact(false); } }
+        function removeItem(it) { const i = items.indexOf(it); if (i >= 0) items.splice(i, 1); if (it.thumb) URL.revokeObjectURL(it.thumb); it.row.remove(); summary(); if (!items.length) { $('results').hidden = true; setCompact(false); } }
         function summary() {
             const done = items.filter(i => i.status === 'done');
             const a = done.reduce((s, i) => s + i.file.size, 0), b = done.reduce((s, i) => s + i.out.size, 0);
@@ -129,20 +133,22 @@
                 if (it.status === 'done' && it.sig === JSON.stringify(o)) continue;
                 if (it.status === 'err') continue;
                 it.status = 'busy'; paint(it);
+                let bmp = null;
                 try {
-                    if (!it.bmp) it.bmp = await decode(it.file, () => { it.heicMsg = true; paint(it); });
-                    if (my !== gen) return;
+                    bmp = await decode(it.src || it.file, () => { it.heicMsg = true; paint(it); }, b => { it.src = b; });
+                    if (!it.thumb) it.thumb = await thumb(bmp);
+                    if (my !== gen) { free(bmp); return; }
                     const type = o.fmtSel === 'keep' ? (/^image\/(png|webp)$/.test(it.file.type) ? it.file.type : 'image/jpeg') : o.fmtSel;
-                    const res = await encode(it.bmp, { type, q: o.q, maxEdge: o.maxEdge, target: o.target });
+                    const res = await encode(bmp, { type, q: o.q, maxEdge: o.maxEdge, target: o.target });
+                    const [w0, h0] = dims(bmp); free(bmp); bmp = null;
                     if (my !== gen) return;
-                    const [w0, h0] = dims(it.bmp);
                     it.note = res.miss ? L.miss : '';
-                    if (tool === 'compress' && res.blob.size >= it.file.size && res.w === w0) { it.out = it.file; it.note = L.kept; it.w = w0; it.h = dims(it.bmp)[1]; }
+                    if (tool === 'compress' && res.blob.size >= it.file.size && res.w === w0) { it.out = it.file; it.note = L.kept; it.w = w0; it.h = h0; }
                     else it.out = res.blob;
                     if (it.out !== it.file) { it.w = res.w; it.h = res.h; } it.sig = JSON.stringify(o);
                     it.outName = it.out === it.file ? it.file.name : baseName(it.file.name) + (tool === 'compress' ? '-min' : '') + '.' + (EXT[it.out.type] || EXT[type]);
                     it.status = 'done';
-                } catch (e) { it.status = 'err'; }
+                } catch (e) { it.status = 'err'; free(bmp); }
                 it.heicMsg = false; paint(it); summary();
             }
         }

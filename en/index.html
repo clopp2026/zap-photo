@@ -159,12 +159,25 @@
         @keyframes pop { 0% { background:color-mix(in srgb, var(--em) 25%, var(--well)); } 100% { background:var(--well); } }
         .logo-tag { display:none; margin-left:2px; padding:3px 10px; border-radius:999px; font:500 11.5px 'JetBrains Mono',monospace; letter-spacing:0; color:var(--em); background:color-mix(in srgb, var(--em) 10%, transparent); border:1px solid color-mix(in srgb, var(--em) 25%, transparent); }
         @media (min-width:760px) { .logo-tag { display:inline-block; } }
+        .tools.t4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+        @media (max-width:640px) { .tools.t4 .tl { font-size:12px; padding:9px 1px; } }
+        .exlist { max-height:640px; }
+        .ex-item { align-items:start; }
+        .ex-main { min-width:0; }
+        .ex-info { display:grid; gap:5px; margin-top:8px; }
+        .ex-row { display:flex; gap:8px; align-items:baseline; font-size:13px; color:var(--muted); line-height:1.5; }
+        .ex-row i { width:14px; text-align:center; flex:0 0 auto; color:var(--dim); }
+        .ex-row span { min-width:0; overflow-wrap:anywhere; } .ex-row b { color:var(--head); font-weight:600; margin-right:4px; }
+        .ex-row.bad, .ex-row.bad b, .ex-row.bad i { color:var(--warn); } .ex-row.good, .ex-row.good i { color:var(--em); }
+        .ex-row a { color:var(--em); text-decoration:underline; margin-left:4px; white-space:nowrap; }
+        .ex-st { font-size:12.5px; margin-top:2px; } .ex-st .good { color:var(--em); font-weight:600; }
+        .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
     </style>
 </head>
 <body data-tool="compress">
     <header>
         <div class="wrap">
-            <a class="logo" href="../en/"><span class="logo-mark"><i class="fa-solid fa-image"></i></span><span>ZAP <b>PHOTO</b></span><span class="logo-tag">Compress · HEIC to JPG · ID photo</span></a>
+            <a class="logo" href="../en/"><span class="logo-mark"><i class="fa-solid fa-image"></i></span><span>ZAP <b>PHOTO</b></span><span class="logo-tag">Compress · HEIC to JPG · ID photo · EXIF</span></a>
             <div class="actions">
                 <div class="lang"><a href="../" hreflang="ko">KO</a><span class="on">EN</span></div>
                 <a class="icon-btn" href="https://zappying.com/en/" title="ZAPPYING home" aria-label="ZAPPYING home"><i class="fa-solid fa-house"></i></a>
@@ -183,7 +196,7 @@
         </section>
 
         <section class="card toolcard" aria-label="ZAP PHOTO">
-            <nav class="tools"><a class="tl on" href="../en/"><i class="fa-solid fa-compress"></i>Compress</a><a class="tl" href="../en/heic-to-jpg/"><i class="fa-solid fa-arrow-right-arrow-left"></i>HEIC to JPG</a><a class="tl" href="../en/id-photo/"><i class="fa-solid fa-id-badge"></i>ID Photo</a></nav>
+            <nav class="tools t4"><a class="tl on" href="../en/"><i class="fa-solid fa-compress"></i>Compress</a><a class="tl" href="../en/heic-to-jpg/"><i class="fa-solid fa-arrow-right-arrow-left"></i>HEIC to JPG</a><a class="tl" href="../en/id-photo/"><i class="fa-solid fa-id-badge"></i>ID Photo</a><a class="tl" href="../en/remove-exif/"><i class="fa-solid fa-location-dot"></i>Remove EXIF</a></nav>
             <label class="drop" id="drop" for="file">
                     <input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
                     <span class="drop-ic"><i class="fa-solid fa-cloud-arrow-up"></i></span>

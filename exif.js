@@ -103,8 +103,17 @@
     async function readMeta(file) {
         await loadScript(EXIFR);
         let m = null, orient = 1;
-        try { m = await window.exifr.parse(file, { tiff: true, exif: true, gps: true, xmp: true, iptc: true, ifd1: false, interop: false, translateValues: false, reviveValues: true, mergeOutput: true }); } catch (e) { }
-        try { orient = (await window.exifr.orientation(file)) || 1; } catch (e) { }
+        let srcIn = file;
+        try { // WebP는 EXIF 청크를 직접 꺼내서 읽기
+            const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+            if (kind(head) === 'webp') {
+                const b = new Uint8Array(await file.arrayBuffer()), v = new DataView(b.buffer); let i = 12; srcIn = null;
+                while (i + 8 <= b.length) { const id = String.fromCharCode(...b.slice(i, i + 4)), sz = v.getUint32(i + 4, true); if (id === 'EXIF') { let p = b.slice(i + 8, i + 8 + sz); if (String.fromCharCode(...p.slice(0, 4)) === 'Exif') p = p.slice(6); srcIn = p; break; } i += 8 + sz + (sz & 1); }
+                if (!srcIn) return { gps: null, dev: '', date: null, other: [], n: 0, orient: 1 };
+            }
+        } catch (e) { srcIn = file; }
+        try { m = await window.exifr.parse(srcIn, { tiff: true, exif: true, gps: true, xmp: true, iptc: true, ifd1: false, interop: false, translateValues: false, reviveValues: true, mergeOutput: true }); } catch (e) { }
+        try { orient = (await window.exifr.orientation(srcIn)) || 1; } catch (e) { }
         m = m || {};
         const lat = m.latitude, lon = m.longitude;
         const dev = [m.Make, m.Model].filter(Boolean).join(' ').replace(/^(\w+) \1 /i, '$1 ').trim();
@@ -212,5 +221,5 @@
         }
         summary();
     });
-    window.ZAP_EXIF = { stripJpeg, stripPng, stripWebp, kind, orientApp1 };
+    window.ZAP_EXIF = { stripJpeg, stripPng, stripWebp, kind, orientApp1, clean, items, readMeta };
 })();

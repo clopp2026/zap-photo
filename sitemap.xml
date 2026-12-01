@@ -36,4 +36,16 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://photo.zappying.com/id-photo/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://photo.zappying.com/en/id-photo/"/>
   </url>
+  <url>
+    <loc>https://photo.zappying.com/remove-exif/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://photo.zappying.com/remove-exif/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://photo.zappying.com/en/remove-exif/"/>
+  </url>
+  <url>
+    <loc>https://photo.zappying.com/en/remove-exif/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://photo.zappying.com/remove-exif/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://photo.zappying.com/en/remove-exif/"/>
+  </url>
 </urlset>

@@ -178,7 +178,7 @@
 <script>try{if(localStorage.getItem('zapip-theme')==='dark')document.documentElement.classList.add('inv')}catch(e){}</script>
 <style id="bwskin">
 .wrap{max-width:1200px!important;padding:0 clamp(14px,2.8vw,40px)!important}
-:root,html.dark,html.light{--bg:#fff;--bg2:#fff;--card:#fff;--well:#f4f4f2;--border:#111;--text:#111;--head:#111;--muted:#444;--dim:#666;--em:#111;--em-strong:#111;--cy:#111;--glow1:transparent;--glow2:transparent;--warn:#b45300;color-scheme:light}
+:root,html.dark,html.light{--pal:#111,#555,#111,#555,#111,#555,#111,#555,#111,#555,#333,#777;--line:#111;--veil:#e8e8e6;--bg:#fff;--bg2:#fff;--card:#fff;--well:#f4f4f2;--border:#111;--text:#111;--head:#111;--muted:#444;--dim:#666;--em:#111;--em-strong:#111;--cy:#111;--glow1:transparent;--glow2:transparent;--warn:#b45300;color-scheme:light}
 html.inv{filter:invert(1);background:#fff}
 body{background:#fff!important;font-family:'Noto Sans KR',Pretendard,-apple-system,sans-serif!important;color:#111}
 header{border-bottom:3px solid #111!important;background:#fff!important;backdrop-filter:none!important}
@@ -237,6 +237,11 @@ body *:not(i):not(.fa-solid):not(.fa-regular):not(.fa-brands){font-family:'Noto 
 @media(min-width:861px){.idgrid{align-items:stretch!important}.idgrid>div:first-child{display:flex;flex-direction:column}.idgrid .stage{flex:1}}
 .stage{border:3px solid #111!important;border-radius:24px!important}
 @media(max-width:860px){.side{order:0!important}}
+.fb i:not([class]){background:#111!important}
+.days,.ranges{background:none!important;border:0!important;padding:0!important}
+.days button{border:3px solid #111!important;border-radius:999px!important;background:#fff!important;color:#111!important;font-weight:900!important}
+.days button.on{background:#111!important;color:#fff!important}
+.st{color:#111!important}
 
 html.inv{filter:invert(1);background:#fff}html{overflow-x:clip}body{overflow-x:clip}
 .zw{max-width:1200px;margin:0 auto;padding:0 clamp(14px,2.8vw,40px)}
@@ -255,6 +260,7 @@ html.inv{filter:invert(1);background:#fff}html{overflow-x:clip}body{overflow-x:c
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:20px!important;height:20px!important;border:3px solid #111!important;border-radius:6px;background:#fff;display:inline-grid;place-content:center;margin:0;cursor:pointer;flex:none;vertical-align:middle}
 input[type=checkbox]:checked{background:#111}
 input[type=checkbox]:checked::after{content:'';width:5px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+@media(max-width:360px){.zh-logo svg{height:24px}.zh-lang a,.zh-lang span{padding:0 8px}}
 /* 공통 히어로: 큰 제목과 아래 글자 왼쪽 선 맞춤 + 간격 */
 .hero h1,.phero h1,#main-ip-display{margin-left:-.06em!important}
 .hero .lead,.phero .lead{margin-top:24px!important;line-height:1.75!important}

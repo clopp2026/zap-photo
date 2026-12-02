@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
     <link rel="alternate" hreflang="x-default" href="https://photo.zappying.com/en/remove-exif/">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-    <meta name="theme-color" content="#090d16">
+    <meta name="theme-color" content="#ffffff">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ZAPPYING">
     <meta property="og:title" content="Remove EXIF &amp; GPS Location from Photos - Free Metadata Viewer | ZAP PHOTO">
@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>try { if (localStorage.getItem('zapip-theme') === 'light') { document.documentElement.classList.remove('dark'); document.documentElement.classList.add('light'); } } catch (e) {}</script>
+    
     <style>
         :root { --bg:#090d16; --card:#0f172a; --well:#090d16; --border:#1e293b; --text:#cbd5e1; --head:#ffffff; --muted:#94a3b8; --dim:#64748b; --em:#34d399; --em-strong:#10b981; --cy:#22d3ee; --glow1:rgba(16,185,129,.12); --glow2:rgba(6,182,212,.10); --warn:#fbbf24; color-scheme:dark; }
         html.light { --bg:#f1f5f9; --card:#ffffff; --well:#f8fafc; --border:#e2e8f0; --text:#334155; --head:#0f172a; --muted:#475569; --dim:#64748b; --em:#059669; --em-strong:#10b981; --cy:#0891b2; --glow1:rgba(16,185,129,.10); --glow2:rgba(6,182,212,.08); --warn:#b45309; color-scheme:light; }
@@ -39,8 +39,8 @@
         .wrap { width:100%; max-width:1080px; margin:0 auto; padding:0 20px; }
         header { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--border); background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(10px); }
         header .wrap { height:64px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
-        .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:var(--head); letter-spacing:-.02em; }
-        .logo b { color:var(--em); font-weight:800; }
+        .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; color:var(--em); letter-spacing:-.02em; }
+        .logo b { color:var(--head); font-weight:800; }
         .logo-mark { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,#10b981,#06b6d4); color:#090d16; }
         .actions { display:flex; align-items:center; gap:8px; }
         .lang { display:flex; border:1px solid var(--border); background:var(--card); border-radius:999px; padding:2px; font:600 12px 'JetBrains Mono',monospace; }
@@ -174,21 +174,92 @@
         .bar .bad { color:var(--warn); } .bar .good { color:var(--em); }
         @media (max-width:340px) { .actions { gap:6px; } .icon-btn { width:34px; height:34px; } .lang span, .lang a { padding:4px 7px; } .logo { gap:8px; } }
     </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('zapip-theme')==='dark')document.documentElement.classList.add('inv')}catch(e){}</script>
+<style id="bwskin">
+.wrap{max-width:1200px!important;padding:0 clamp(14px,2.8vw,40px)!important}
+:root,html.dark,html.light{--bg:#fff;--bg2:#fff;--card:#fff;--well:#f4f4f2;--border:#111;--text:#111;--head:#111;--muted:#444;--dim:#666;--em:#111;--em-strong:#111;--cy:#111;--glow1:transparent;--glow2:transparent;--warn:#b45300;color-scheme:light}
+html.inv{filter:invert(1);background:#fff}
+body{background:#fff!important;font-family:'Noto Sans KR',Pretendard,-apple-system,sans-serif!important;color:#111}
+header{border-bottom:3px solid #111!important;background:#fff!important;backdrop-filter:none!important}
+.logo svg{height:42px;width:auto;display:block}
+.icon-btn{width:40px!important;height:40px!important;border:3px solid #111!important;border-radius:50%!important;background:#fff!important;color:#111!important}
+.icon-btn:hover{background:#111!important;color:#fff!important}
+.lang{height:40px;align-items:center;border:3px solid #111!important;background:#fff!important;font-family:inherit!important;font-weight:900!important}
+.lang span,.lang a{height:100%;display:grid;place-items:center;color:#111!important}.lang .on{background:#111!important;color:#fff!important}
+.hero{position:relative;isolation:isolate;margin:clamp(16px,3vw,34px) 0 clamp(20px,3vw,32px)!important;padding:clamp(26px,4vw,52px)!important;border-radius:32px;background:#111;color:#fff;text-align:left!important}
+.hero::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -1.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .badge{display:none!important}
+.hero h1{color:#fff!important;font-weight:900!important;font-size:clamp(40px,7vw,92px)!important;line-height:.98!important;letter-spacing:-.05em!important;margin:0!important;text-align:left!important}
+.hero h1 span{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+.hero .lead{color:#fff!important;opacity:.8;margin:16px 0 0!important;text-align:left!important;max-width:760px;font-weight:700;font-size:clamp(15px,1.7vw,19px)!important}
+.card,.toolcard,.result{border:4px solid #111!important;border-radius:30px!important;background:#fff!important;box-shadow:none}
+.toolcard{box-shadow:8px 8px 0 #111}
+section.tool{box-shadow:none!important;background:none!important;border:0!important}
+section.tool>.card,section.tool .card:not(.tip){box-shadow:6px 6px 0 #111}
+.card.tip{border-width:3px!important;box-shadow:6px 6px 0 #111}
+.card.tip i{color:#111!important}
+.tools{background:none!important;border:0!important;padding:0!important;gap:8px!important}
+.tl,.tabs button,.tabs a,.modes button,.ranges button,.seg span{border:3px solid #111!important;border-radius:999px!important;background:#fff!important;color:#111!important;font-weight:900!important}
+.tl.on,.tabs .on,.tabs button.on,.modes button.on,.ranges button.on,.seg input:checked+span{background:#111!important;color:#fff!important}
+.btn{background:#111!important;color:#fff!important;border:3px solid #111!important;border-radius:999px!important;font-weight:900!important}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #111}
+.btn.sub,.btn.ghost{background:#fff!important;color:#111!important}
+input[type=text],input[type=url],input[type=tel],input[type=email],input[type=password],input[type=number],input[type=date],textarea,select,.money{border:3px solid #111!important;border-radius:16px!important;background:#fff!important;color:#111!important;font-family:inherit!important;font-weight:700}
+.money input{border:0!important}
+input:focus,textarea:focus,select:focus{box-shadow:4px 4px 0 #111}
+.chip,.presets button,.copybtn,.mini,.linkbtn{border:2px solid #111!important;border-radius:999px!important;background:#fff!important;color:#111!important;font-family:inherit!important;font-weight:800!important}
+.presets button.on{background:#111!important;color:#fff!important}
+.linkbtn{border:0!important;text-decoration:underline;text-underline-offset:3px}
+.ad{border:3px dashed #111!important;border-radius:30px!important;background:#fff!important;color:#555!important;min-height:100px;justify-content:center!important;font-family:inherit!important;font-weight:800}
+.ad span:first-child{background:none!important;color:#111!important}
+.sec-k{display:none!important}
+.sec-h{font-weight:900!important;font-size:clamp(30px,4.4vw,56px)!important;letter-spacing:-.05em!important;color:#111!important}
+details{border:0!important;border-top:3px solid #111!important;border-radius:0!important;background:none!important}
+details:last-of-type{border-bottom:3px solid #111!important}
+summary{font-weight:900!important;font-size:18px!important;color:#111!important}
+.badge,.mini-h,.note,.lead{font-family:inherit!important}
+.mini-h{color:#111!important;font-weight:900!important}
+footer{border-top:3px solid #111!important;font-weight:700}
+footer a{text-decoration:underline;text-underline-offset:3px}
+.toast{background:#111!important;color:#fff!important;border-radius:999px!important;font-weight:800}
+.drop{border:3px dashed #111!important;border-radius:24px!important;background:#fff!important}
+.drop-ic{background:#111!important;color:#fff!important}
+body *:not(i):not(.fa-solid):not(.fa-regular):not(.fa-brands){font-family:'Noto Sans KR',Pretendard,-apple-system,sans-serif!important}
+.hero h1{margin-left:-.055em!important}
+.tabs{border:0!important;background:none!important;padding:0!important}
+.tool{align-items:stretch!important}
+.stage{background:#fff!important;border:3px solid #111!important}
+.ecc button{border:2px solid #111!important;border-radius:999px!important;background:#fff!important;color:#111!important;font-weight:800!important}
+.ecc button.on{background:#111!important;color:#fff!important}
+.design{border-top:3px solid #111!important}
+.design h3,.side h3{color:#111!important;letter-spacing:0!important;text-transform:none!important;font-weight:900!important}
+
+html.inv{filter:invert(1);background:#fff}html{overflow-x:clip}body{overflow-x:clip}
+.zw{max-width:1200px;margin:0 auto;padding:0 clamp(14px,2.8vw,40px)}
+.zh{border-bottom:3px solid #111;background:#fff;position:sticky;top:0;z-index:30}
+.zh .zw{height:64px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zh-logo{display:flex;align-items:center}.zh-logo svg{height:42px;width:auto;display:block}
+.zh-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+.zh-lang{display:flex;height:40px;border:3px solid #111;border-radius:999px;overflow:hidden;background:#fff}
+.zh-lang a,.zh-lang span{display:grid;place-items:center;height:100%;padding:0 13px;font:900 13px 'Noto Sans KR',sans-serif;color:#111;text-decoration:none}
+.zh-lang .on{background:#111;color:#fff}
+.zh-ib{width:40px;height:40px;border:3px solid #111;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;padding:0;text-decoration:none}
+.zh-ib:hover{background:#111;color:#fff}
+.zad{border:3px dashed #111;border-radius:30px;min-height:110px;display:grid;place-items:center;font:800 13px 'Noto Sans KR',sans-serif;color:#555;margin:clamp(22px,3vw,40px) 0}
+.zf{margin-top:clamp(40px,6vw,80px);border-top:3px solid #111;padding:22px 0 40px;font:700 13px 'Noto Sans KR',sans-serif;color:#111;background:#fff}
+.zf .zw{display:flex;justify-content:space-between;gap:12px}.zf a{color:#111;text-decoration:underline;text-underline-offset:3px}
+/* 공통 히어로: 큰 제목과 아래 글자 왼쪽 선 맞춤 + 간격 */
+.hero h1,.phero h1,#main-ip-display{margin-left:-.06em!important}
+.hero .lead,.phero .lead{margin-top:24px!important;line-height:1.75!important}
+.phero .meta{margin-top:18px!important}
+@media(max-width:560px){.zh-lang a,.zh-lang span{padding:0 10px}.zh-logo svg{height:36px}}
+</style>
 </head>
 <body data-tool="exif">
-    <header>
-        <div class="wrap">
-            <a class="logo" href="../../en/"><span class="logo-mark"><i class="fa-solid fa-image"></i></span><span>ZAP <b>PHOTO</b></span><span class="logo-tag">Compress · HEIC to JPG · ID photo · EXIF</span></a>
-            <div class="actions">
-                <div class="lang"><a href="../../remove-exif/" hreflang="ko">KO</a><span class="on">EN</span></div>
-                <a class="icon-btn" href="https://zappying.com/en/" title="ZAPPYING home" aria-label="ZAPPYING home"><i class="fa-solid fa-house"></i></a>
-                <button class="icon-btn" onclick="toggleTheme()" title="Toggle light / dark mode" aria-label="Toggle light / dark mode"><i id="theme-icon" class="fa-solid fa-sun"></i></button>
-            </div>
-        </div>
-    </header>
+    <header class="zh"><div class="zw"><a class="zh-logo" href="https://zappying.com/en/" aria-label="ZAPPYING home"><svg viewBox="0 0 597 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZAPPYING PHOTO"><defs><filter id="photoeng"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.4 -1.6"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><rect width="597" height="100" rx="18" fill="#111"/><rect width="597" height="100" rx="18" fill="#fff" filter="url(#photoeng)" opacity=".4"/><g transform="translate(22,20) scale(0.6)"><path d="M0 0H72V24L36 76H72V100H0V76L36 24H0Z" transform="translate(0,0)" fill="#fff" fill-rule="evenodd"/><path d="M22 0H52L76 100H52L48 84H28L24 100H0Z M32 64H44L38 34Z" transform="translate(79,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H46C62 0 68 10 68 24V38C68 52 62 62 46 62H24V100H0Z M24 20H40C43 20 44 22 44 25V37C44 40 43 42 40 42H24Z" transform="translate(162,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H46C62 0 68 10 68 24V38C68 52 62 62 46 62H24V100H0Z M24 20H40C43 20 44 22 44 25V37C44 40 43 42 40 42H24Z" transform="translate(237,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H26L38 32L50 0H76L50 58V100H26V58Z" transform="translate(312,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H24V100H0Z" transform="translate(395,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H24L48 52V0H72V100H48L24 48V100H0Z" transform="translate(426,0)" fill="#fff" fill-rule="evenodd"/><path d="M0 0H70V24H24V76H46V66H36V46H70V100H0Z" transform="translate(505,0)" fill="#fff" fill-rule="evenodd"/></g><g transform="translate(385.0,24) rotate(-7 95.0 26)"><rect width="190" height="52" rx="10" fill="#fff"/><text x="95.0" y="38" font-family="'Noto Sans KR',sans-serif" font-weight="900" font-size="34" fill="#111" text-anchor="middle" letter-spacing="-1">PHOTO</text></g></svg></a><div class="zh-r"><div class="zh-lang"><a href="../../remove-exif/" hreflang="ko">KO</a><span class="on">EN</span></div><a class="zh-ib" href="https://zappying.com/en/" title="ZAPPYING home" aria-label="ZAPPYING home"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a><button class="zh-ib" onclick="toggleTheme()" title="Invert colors" aria-label="Invert colors"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button></div></div></header>
 
     <main class="wrap">
-        <div class="ad"><span>AD SLOT</span><span>Google AdSense Ready</span></div>
 
         <section class="hero">
             <span class="badge">Free EXIF viewer & remover</span>
@@ -215,8 +286,7 @@
             </div>
         </section>
 
-        <div class="ad"><span>IN-CONTENT AD</span><span>Responsive Unit</span></div>
-
+        <div class="zad">AD · Google AdSense</div>
         <section class="block">
             <div class="sec-k">Privacy Guide</div>
             <h2 class="sec-h">What a single photo can reveal</h2>
@@ -236,20 +306,15 @@
             <details><summary><span>Are my photos uploaded?</span><i class="fa-solid fa-chevron-down"></i></summary><p>No. Reading and removing metadata happens entirely in your browser, and your photos are never sent or stored anywhere.</p></details>
             <details><summary><span>Will my photo end up sideways?</span><i class="fa-solid fa-chevron-down"></i></summary><p>No. The orientation tag is kept, so the photo displays the right way up.</p></details>
         </section>
-
-        <div class="ad"><span>BOTTOM AD</span><span>Responsive Unit</span></div>
+    <div class="zad">AD · Google AdSense</div>
     </main>
 
-    <footer>
-        <div class="wrap">
-            <span>© 2026 ZAPPYING</span>
-            <nav><a href="https://zappying.com/privacy.html">Privacy Policy</a></nav>
-        </div>
-    </footer>
+    <footer class="zf"><div class="zw"><span>© 2026 ZAPPYING</span><a href="https://zappying.com/privacy.html">Privacy Policy</a></div></footer>
     <div class="toast" id="toast" role="status"></div>
     <script>window.ZP_L = {"waiting": "Waiting", "processing": "Processing…", "heicload": "Loading the HEIC module… (first time only)", "failed": "This file can't be opened.", "kept": "Already small enough, so the original was kept.", "miss": "Couldn't reach the target size. This is the smallest result.", "saved": "Saved.", "zipping": "Creating ZIP…", "total": "{n} photos · {a} → {b} ({p} saved)", "libfail": "Couldn't load a module. Check your connection.", "save": "Download", "remove": "Remove", "added": "{n} added. See the results right below.", "addmore": "Add more photos", "nophoto": "Choose a photo first.", "idinfo": "{mm} · {w}×{h}px · 300dpi", "g_top": "Crown", "g_chin": "Chin", "toobig": "This size is larger than the print sheet.", "limitmiss": "Couldn't fit the size limit. Saved the smallest version.", "photo_done": "Photo saved · {s}", "sheet_done": "4×6 print sheet saved · {s}"};</script>
     <script src="../../app.js?v=3"></script>
     <script>window.ZP_E = {"drop": "Drop photos here or click to choose", "addmore": "Add more photos", "reading": "Reading hidden data…", "failed": "This file can't be read.", "gps": "Location", "map": "View on map", "device": "Device", "date": "Taken", "lens": "Lens", "software": "Software", "serial": "Serial no.", "author": "Author", "owner": "Owner", "none": "No hidden data found", "minor": "No sensitive data like location or device", "cleaning": "Removing data…", "heicload": "Loading the HEIC module… (first time only)", "cleaned": "Metadata removed · {s}", "converted": "converted to JPG", "save": "Remove data & download", "remove": "Remove from list", "saved": "Saved.", "zipping": "Creating ZIP…", "total": "{n} photos", "gpscount": "{n} with location", "allclean": "no location data", "libfail": "Couldn't load a module. Check your connection."};</script>
     <script src="../../exif.js?v=2"></script>
+<script>function toggleTheme(){var r=document.documentElement,d=!r.classList.contains('inv');r.classList.toggle('inv',d);try{localStorage.setItem('zapip-theme',d?'dark':'light')}catch(e){}}function applyThemeIcon(){}</script>
 </body>
 </html>

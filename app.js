@@ -17,7 +17,34 @@
     }
     function isHeic(f) { return /\.(heic|heif)$/i.test(f.name || '') || /image\/hei[cf]/i.test(f.type || ''); }
     function baseName(n) { return (n || 'photo').replace(/\.[^.]+$/, '') || 'photo'; }
-    function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    /* 아이폰·아이패드: 사진은 공유 시트(이미지 저장)로 보내야 사진첩에 들어감 */
+    const IOS_DEV = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const KO_UI = document.documentElement.lang !== 'en';
+    const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif' };
+    const asFile = (blob, name) => new File([blob], name, { type: blob.type || MIME[(name.split('.').pop() || '').toLowerCase()] || 'application/octet-stream' });
+    function holdSheet(list) {
+        const old = document.getElementById('zap-hold'); if (old) old.remove();
+        const d = document.createElement('div'); d.id = 'zap-hold';
+        d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);overflow:auto;padding:20px 16px 40px;text-align:center;color:#fff;font:800 15px "Noto Sans KR",sans-serif';
+        d.innerHTML = '<p style="margin:6px 0 16px">' + (KO_UI ? '사진을 꾹 눌러 "사진 앱에 저장"을 누르세요' : 'Press and hold a photo, then tap "Save to Photos"') + '</p>';
+        list.forEach(([b]) => { const im = document.createElement('img'); im.src = URL.createObjectURL(b); im.style.cssText = 'display:block;max-width:100%;margin:0 auto 14px;border-radius:12px;border:3px solid #fff'; d.appendChild(im); });
+        const x = document.createElement('button'); x.textContent = KO_UI ? '닫기' : 'Close';
+        x.style.cssText = 'position:sticky;bottom:0;margin-top:6px;padding:12px 28px;border-radius:999px;border:3px solid #fff;background:#111;color:#fff;font:900 15px "Noto Sans KR",sans-serif';
+        x.onclick = () => d.remove(); d.appendChild(x); document.body.appendChild(d);
+    }
+    // 여러 장을 한 번에 사진첩으로. 이미지가 아니거나 iOS가 아니면 false
+    async function saveToPhotos(list) {
+        if (!IOS_DEV || !list.length) return false;
+        const files = list.map(([b, n]) => asFile(b, n));
+        if (!files.every(f => /^image\//.test(f.type))) return false;
+        try { if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); return true; } }
+        catch (e) { if (e && e.name === 'AbortError') return true; }
+        holdSheet(list); return true;
+    }
+    async function download(blob, name) {
+        if (await saveToPhotos([[blob, name]])) return;
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
     function toBlob(cv, type, q) { return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('encode')), type, q)); }
 
     async function decode(file, onHeic, onConverted) {
@@ -156,6 +183,7 @@
         document.querySelectorAll('.opts select, .opts input').forEach(el => el.addEventListener('input', rerun));
         $('dl-all').addEventListener('click', async () => {
             const done = items.filter(i => i.status === 'done'); if (!done.length) return;
+            if (await saveToPhotos(done.map(i => [i.out, i.outName]))) return;
             if (done.length === 1) { download(done[0].out, done[0].outName); toast(L.saved); return; }
             toast(L.zipping);
             try {
